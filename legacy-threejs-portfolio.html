@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SK TAMIM | Engineering Beyond Limits — Electrical Engineer &amp; AI Enthusiast</title>
+  <meta name="description" content="Portfolio of SK Tamim — Electrical Engineering student &amp; AI enthusiast passionate about artificial intelligence, robotics, programming, electronics, and hardware innovation.">
+  <meta name="theme-color" content="#030712">
+
+  <!-- Favicon / Brand Symbol -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Three.js (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- Ambient Glowing & Canvas Circuit Layers -->
+  <div class="ambient-glow-layer" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <div class="canvas-container" aria-hidden="true">
+    <canvas id="circuit-canvas"></canvas>
+  </div>
+
+  <!-- ==========================================================================
+       Navigation Bar
+       ========================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-wrap" title="SK Tamim Portfolio Home">
+        <div class="brand-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <span class="brand-name">SK TAMIM</span>
+          <span class="brand-tagline">Engineering Beyond Limits</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#activities" class="nav-link">Activities</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#resume" class="nav-link">Resume</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#resume" class="btn-nav-resume">
+          <span class="pulse-dot"></span>
+          <span>CV Status</span>
+        </a>
+        <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <ul class="mobile-nav-list">
+      <li>
+        <a href="#hero" class="mobile-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          Home
+        </a>
+      </li>
+      <li>
+        <a href="#projects" class="mobile-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          Projects
+        </a>
+      </li>
+      <li>
+        <a href="#activities" class="mobile-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Activities
+        </a>
+      </li>
+      <li>
+        <a href="#skills" class="mobile-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          Skills
+        </a>
+      </li>
+      <li>
+        <a href="#resume" class="mobile-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          Resume
+        </a>
+      </li>
+      <li>
+        <a href="#contact" class="mobile-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          Contact
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- ==========================================================================
+         Hero Section
+         ========================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        
+        <!-- Left Hero Content -->
+        <div class="hero-content">
+          <div class="hero-status-pill">
+            <span class="pulse-dot"></span>
+            <span>B.Tech Student — Electrical Engineering</span>
+          </div>
+
+          <h1 class="hero-main-title">
+            <span class="hero-title-gradient">Engineering Beyond Limits.</span>
+          </h1>
+
+          <div class="hero-subtitle-role">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m18 16 4-4-4-4"></path>
+              <path d="m6 8-4 4 4 4"></path>
+              <path d="m14.5 4-5 16"></path>
+            </svg>
+            <span>Electrical Engineer &amp; AI Enthusiast</span>
+          </div>
+
+          <p class="hero-intro-text">
+            I am SK Tamim, an Electrical Engineering student passionate about Artificial Intelligence, programming, robotics, electronics and innovation. I enjoy building practical projects, exploring emerging technologies and transforming ideas into real-world solutions.
+          </p>
+
+          <!-- 3 Primary Action Buttons -->
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore My Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>Contact Me</span>
+            </a>
+
+            <a href="https://github.com/skt430547-ops" target="_blank" rel="noopener noreferrer" class="btn btn-github">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              <span>View GitHub</span>
+            </a>
+          </div>
+
+          <!-- Key Technical Pillars -->
+          <div class="hero-pillars">
+            <div class="pillar-item">
+              <span class="pillar-label">Academics</span>
+              <span class="pillar-value">B.Tech EE</span>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-label">Hardware</span>
+              <span class="pillar-value">Arduino &amp; UAVs</span>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-label">Software</span>
+              <span class="pillar-value">Python &amp; AI Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual Column: 3D Holographic Scene & 3D Glass Profile Frame -->
+        <div class="hero-visual-col">
+          <!-- 3D Three.js Interactive Holographic Scene -->
+          <canvas class="hero-3d-scene-canvas" id="hero-3d-canvas" title="Interactive 3D Holographic Core (Drag or click to interact)"></canvas>
+
+          <!-- 3D Circular Glass Avatar Frame with Real Photograph (Preserving Actual Face) -->
+          <div class="profile-3d-avatar-wrap" id="profile-avatar-frame">
+            <!-- Outer Gyroscopic Tech Rings -->
+            <div class="avatar-gyro-ring"></div>
+            <div class="avatar-gyro-ring-inner"></div>
+
+            <!-- Top Left Floating Badge -->
+            <div class="avatar-hud-badge-left">
+              <span class="pulse-dot"></span>
+              <span>Hardware &amp; AI</span>
+            </div>
+
+            <!-- 3D Glass Lens Container -->
+            <div class="avatar-glass-lens">
+              <img 
+                src="assets/images/tamim-profile.jpg" 
+                alt="SK Tamim — Electrical Engineer &amp; AI Enthusiast" 
+                class="profile-real-photo"
+                loading="eager"
+              >
+            </div>
+
+            <!-- Bottom Right Floating Badge -->
+            <div class="avatar-hud-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>SK Tamim</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Project Portfolio Section
+         ========================================================================== -->
+    <section class="projects-section" id="projects">
+      <div class="container">
+        
+        <div class="section-head">
+          <div class="section-eyebrow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span>Engineered Solutions</span>
+          </div>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-desc">
+            Explore hands-on projects spanning Artificial Intelligence, unmanned aerial vehicles, community empowerment platforms, and modern document systems.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          
+          <!-- Project 1: SKIN SHIELD -->
+          <article class="project-card">
+            <div>
+              <div class="project-top-row">
+                <div class="project-icon-box" title="AI Healthcare Tech">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                </div>
+                <span class="project-number">01 // PROJECT</span>
+              </div>
+
+              <span class="badge-pill badge-cyan" style="margin-bottom: 0.75rem;">AI / Computer Vision</span>
+              <h3 class="project-title">SKIN SHIELD</h3>
+              <p class="project-subtitle">AI-Powered Skincare Assistance Project Concept</p>
+              <p class="project-desc">
+                An innovative artificial intelligence concept designed to assist users in identifying preliminary skin conditions through computer vision models, contextual health guidance, and automated triage scoring.
+              </p>
+
+              <div class="project-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Computer Vision</span>
+                <span class="tech-tag">Deep Learning</span>
+                <span class="tech-tag">Healthcare Tech</span>
+              </div>
+            </div>
+
+            <div class="project-footer-actions">
+              <a href="https://github.com/skt430547-ops/skinshield4.git" target="_blank" rel="noopener noreferrer" class="project-btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                <span>GitHub Repo</span>
+              </a>
+
+              <button class="project-btn-secondary" data-project-key="skinshield">
+                <span>View Architecture</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: EUROGRIP USTAAD CLUB -->
+          <article class="project-card">
+            <div>
+              <div class="project-top-row">
+                <div class="project-icon-box" style="color: #10b981; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.1);" title="Innovation Pitch">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                  </svg>
+                </div>
+                <span class="project-number">02 // PROJECT</span>
+              </div>
+
+              <span class="badge-pill badge-emerald" style="margin-bottom: 0.75rem;">Business Pitch &amp; Community</span>
+              <h3 class="project-title">EUROGRIP USTAAD CLUB</h3>
+              <p class="project-subtitle">Business Idea &amp; Innovation Pitch</p>
+              <p class="project-desc">
+                A strategic innovation pitch focused on grassroots mechanic empowerment, digital engagement, loyalty incentives, and skill growth for automotive technicians.
+              </p>
+
+              <div class="project-tags">
+                <span class="tech-tag">Business Strategy</span>
+                <span class="tech-tag">Technician Empowerment</span>
+                <span class="tech-tag">Community Platform</span>
+                <span class="tech-tag">Loyalty Architecture</span>
+              </div>
+            </div>
+
+            <div class="project-footer-actions">
+              <button class="project-btn-primary" data-project-key="eurogrip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <span>Pitch Overview</span>
+              </button>
+
+              <button class="project-btn-secondary" data-project-key="eurogrip">
+                <span>Value Chain</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3: DRONE MAKING -->
+          <article class="project-card">
+            <div>
+              <div class="project-top-row">
+                <div class="project-icon-box" style="color: #6366f1; border-color: rgba(99,102,241,0.3); background: rgba(99,102,241,0.1);" title="Hardware &amp; Robotics">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="2"></circle>
+                    <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path>
+                  </svg>
+                </div>
+                <span class="project-number">03 // PROJECT</span>
+              </div>
+
+              <span class="badge-pill badge-cyan" style="margin-bottom: 0.75rem;">Robotics &amp; Hardware</span>
+              <h3 class="project-title">DRONE MAKING</h3>
+              <p class="project-subtitle">Practical UAV Aerodynamics &amp; Hardware Integration</p>
+              <p class="project-desc">
+                Practical exploration and hands-on experience in unmanned aerial vehicle (UAV) design, brushless motor telemetry, ESC signal protocols, flight controller configuration, and power distribution electronics.
+              </p>
+
+              <div class="project-tags">
+                <span class="tech-tag">Hardware Integration</span>
+                <span class="tech-tag">Flight Controllers</span>
+                <span class="tech-tag">BLDC Motors &amp; ESCs</span>
+                <span class="tech-tag">Aerodynamics</span>
+              </div>
+            </div>
+
+            <div class="project-footer-actions">
+              <button class="project-btn-primary" data-project-key="drone">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <span>Hardware Architecture</span>
+              </button>
+
+              <button class="project-btn-secondary" data-project-key="drone">
+                <span>Schematic</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 4: SMART PDF EDITOR -->
+          <article class="project-card">
+            <div>
+              <div class="project-top-row">
+                <div class="project-icon-box" style="color: #f59e0b; border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.1);" title="Document Software">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                  </svg>
+                </div>
+                <span class="project-number">04 // PROJECT</span>
+              </div>
+
+              <!-- Required "IN DEVELOPMENT" Label -->
+              <span class="badge-pill badge-amber" style="margin-bottom: 0.75rem;">
+                <span class="pulse-dot"></span>
+                <span>IN DEVELOPMENT</span>
+              </span>
+              
+              <h3 class="project-title">SMART PDF EDITOR</h3>
+              <p class="project-subtitle">Modern Document Editing &amp; Annotation Suite</p>
+              <p class="project-desc">
+                Currently developing a full-featured web-based PDF editing application providing in-browser rendering, canvas annotations, and effortless document management.
+              </p>
+
+              <!-- Planned Features List -->
+              <div class="project-features-list">
+                <div class="feature-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>PDF Upload</span>
+                </div>
+                <div class="feature-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>PDF Preview</span>
+                </div>
+                <div class="feature-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Text Editing</span>
+                </div>
+                <div class="feature-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Document Management</span>
+                </div>
+                <div class="feature-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>PDF Annotation</span>
+                </div>
+                <div class="feature-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Modern Editing Interface</span>
+                </div>
+              </div>
+
+              <div class="project-tags">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">PDF.js</span>
+                <span class="tech-tag">Canvas API</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">Vite</span>
+              </div>
+            </div>
+
+            <div class="project-footer-actions">
+              <button class="project-btn-primary" data-project-key="smartpdf">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span>Feature Roadmap</span>
+              </button>
+
+              <button class="project-btn-secondary" data-project-key="smartpdf">
+                <span>Tech Stack</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Learning & Activities Timeline Section
+         ========================================================================== -->
+    <section class="timeline-section" id="activities">
+      <div class="container">
+        
+        <div class="section-head">
+          <div class="section-eyebrow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Growth &amp; Milestones</span>
+          </div>
+          <h2 class="section-title">Learning &amp; Activities</h2>
+          <p class="section-desc">
+            A chronological timeline of active learning journeys, engineering exploration, and practical technical development.
+          </p>
+        </div>
+
+        <div class="timeline-tree">
+          
+          <!-- Item 1: AWS AI Bootcamp -->
+          <div class="timeline-item left">
+            <div class="timeline-card">
+              <div class="timeline-category-tag">Cloud &amp; Artificial Intelligence</div>
+              <h3 class="timeline-title">AWS AI Bootcamp</h3>
+              <p class="timeline-body">
+                Participating in AI and cloud technology learning, exploring machine learning workflows, scalable model hosting architectures, and cloud services.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2: Python Programming -->
+          <div class="timeline-item right">
+            <div class="timeline-card">
+              <div class="timeline-category-tag">Software Foundations</div>
+              <h3 class="timeline-title">Python Programming</h3>
+              <p class="timeline-body">
+                Developing algorithmic problem-solving skills, working with object-oriented programming, data structures, automation scripts, and machine learning libraries.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3: C Programming -->
+          <div class="timeline-item left">
+            <div class="timeline-card">
+              <div class="timeline-category-tag">Systems &amp; Low-Level</div>
+              <h3 class="timeline-title">C Programming</h3>
+              <p class="timeline-body">
+                Mastering foundational computer architecture concepts, memory management, pointers, bit manipulation, and efficient algorithmic logic.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 4: Electrical Engineering -->
+          <div class="timeline-item right">
+            <div class="timeline-card">
+              <div class="timeline-category-tag">Core Academic Curriculum</div>
+              <h3 class="timeline-title">Electrical Engineering</h3>
+              <p class="timeline-body">
+                Pursuing B.Tech studies in Electrical Engineering with focus on circuit theory, electrical machinery, signals, control systems, and power electronics.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 5: Arduino and Electronics -->
+          <div class="timeline-item left">
+            <div class="timeline-card">
+              <div class="timeline-category-tag">Embedded Systems</div>
+              <h3 class="timeline-title">Arduino &amp; Electronics</h3>
+              <p class="timeline-body">
+                Hands-on prototyping with microcontrollers, analog and digital sensors, PWM signals, circuit breadboarding, and embedded hardware communication.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 6: Drone Making -->
+          <div class="timeline-item right">
+            <div class="timeline-card">
+              <div class="timeline-category-tag">Robotics &amp; Aeronautics</div>
+              <h3 class="timeline-title">Drone Making</h3>
+              <p class="timeline-body">
+                Practical assembly and flight configuration of multirotor drones, integrating brushless motors, ESC calibration, LiPo battery systems, and radio telemetry.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 7: Software Project Development -->
+          <div class="timeline-item left">
+            <div class="timeline-card">
+              <div class="timeline-category-tag">Full-Stack &amp; Applications</div>
+              <h3 class="timeline-title">Software Project Development</h3>
+              <p class="timeline-body">
+                Building practical software applications, implementing user interfaces, version-controlling repositories via Git/GitHub, and engineering real-world software products.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Technical Skills Section
+         ========================================================================== -->
+    <section class="skills-section" id="skills">
+      <div class="container">
+        
+        <div class="section-head">
+          <div class="section-eyebrow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span>Competencies</span>
+          </div>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-desc">
+            Core engineering knowledge, programming languages, embedded systems, and development tools.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          
+          <!-- Skill 1: Python -->
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m18 16 4-4-4-4"></path>
+                  <path d="m6 8-4 4 4 4"></path>
+                  <path d="m14.5 4-5 16"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-name">Python</h3>
+                <span class="skill-category">Programming &amp; AI</span>
+              </div>
+            </div>
+            <p class="skill-desc">
+              Data manipulation, algorithmic scripting, automation, and foundational machine learning architectures.
+            </p>
+            <div class="skill-badges">
+              <span class="skill-tag">OOP</span>
+              <span class="skill-tag">Data Structures</span>
+              <span class="skill-tag">Scripting</span>
+            </div>
+          </div>
+
+          <!-- Skill 2: C Programming -->
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-pill" style="color: #6366f1; border-color: rgba(99,102,241,0.3); background: rgba(99,102,241,0.08);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-name">C Programming</h3>
+                <span class="skill-category">Systems &amp; Low-Level</span>
+              </div>
+            </div>
+            <p class="skill-desc">
+              Structured programming, memory management, pointer manipulation, and foundational algorithms.
+            </p>
+            <div class="skill-badges">
+              <span class="skill-tag">Pointers</span>
+              <span class="skill-tag">Memory Management</span>
+              <span class="skill-tag">Logic</span>
+            </div>
+          </div>
+
+          <!-- Skill 3: Arduino -->
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-pill" style="color: #10b981; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.08);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                  <line x1="6" y1="12" x2="6" y2="12"></line>
+                  <line x1="10" y1="12" x2="10" y2="12"></line>
+                  <line x1="14" y1="12" x2="14" y2="12"></line>
+                  <line x1="18" y1="12" x2="18" y2="12"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-name">Arduino</h3>
+                <span class="skill-category">Microcontrollers</span>
+              </div>
+            </div>
+            <p class="skill-desc">
+              Microcontroller firmware programming, sensor interfacing, actuator control, and embedded prototyping.
+            </p>
+            <div class="skill-badges">
+              <span class="skill-tag">AVR / STM</span>
+              <span class="skill-tag">Sensors</span>
+              <span class="skill-tag">PWM</span>
+            </div>
+          </div>
+
+          <!-- Skill 4: Basic Electrical Engineering -->
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-name">Basic Electrical Engineering</h3>
+                <span class="skill-category">Core Theory</span>
+              </div>
+            </div>
+            <p class="skill-desc">
+              AC/DC circuit theory, network analysis, electromagnetic fields, transformers, and electrical machines.
+            </p>
+            <div class="skill-badges">
+              <span class="skill-tag">Circuit Analysis</span>
+              <span class="skill-tag">Power Systems</span>
+              <span class="skill-tag">Machines</span>
+            </div>
+          </div>
+
+          <!-- Skill 5: Electronics -->
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-pill" style="color: #38bdf8; border-color: rgba(56,189,248,0.3); background: rgba(56,189,248,0.08);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-name">Electronics</h3>
+                <span class="skill-category">Semiconductors &amp; Hardware</span>
+              </div>
+            </div>
+            <p class="skill-desc">
+              Semiconductor physics, diodes, transistors (BJT/MOSFET), operational amplifiers, and PCB solder assembly.
+            </p>
+            <div class="skill-badges">
+              <span class="skill-tag">Diodes &amp; Transistors</span>
+              <span class="skill-tag">Op-Amps</span>
+              <span class="skill-tag">Soldering</span>
+            </div>
+          </div>
+
+          <!-- Skill 6: AI Fundamentals -->
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-pill" style="color: #10b981; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.08);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-name">AI Fundamentals</h3>
+                <span class="skill-category">Machine Intelligence</span>
+              </div>
+            </div>
+            <p class="skill-desc">
+              Core concepts in artificial intelligence, neural networks, computer vision classification, and training pipelines.
+            </p>
+            <div class="skill-badges">
+              <span class="skill-tag">Neural Networks</span>
+              <span class="skill-tag">Model Training</span>
+              <span class="skill-tag">Vision</span>
+            </div>
+          </div>
+
+          <!-- Skill 7: GitHub -->
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-name">GitHub</h3>
+                <span class="skill-category">Version Control &amp; Collab</span>
+              </div>
+            </div>
+            <p class="skill-desc">
+              Git version control, branching strategies, collaborative workflows, commit hygiene, and repository hosting.
+            </p>
+            <div class="skill-badges">
+              <span class="skill-tag">Git CLI</span>
+              <span class="skill-tag">Open Source</span>
+              <span class="skill-tag">Workflows</span>
+            </div>
+          </div>
+
+          <!-- Skill 8: VS Code -->
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-pill" style="color: #38bdf8; border-color: rgba(56,189,248,0.3); background: rgba(56,189,248,0.08);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-name">VS Code</h3>
+                <span class="skill-category">Development Environment</span>
+              </div>
+            </div>
+            <p class="skill-desc">
+              Integrated development environment, debugging tools, extensions configuration, and terminal integration.
+            </p>
+            <div class="skill-badges">
+              <span class="skill-tag">Debugging</span>
+              <span class="skill-tag">Extensions</span>
+              <span class="skill-tag">Multi-Language</span>
+            </div>
+          </div>
+
+          <!-- Skill 9: Problem Solving -->
+          <div class="skill-card">
+            <div class="skill-header">
+              <div class="skill-icon-pill" style="color: #10b981; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.08);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-name">Problem Solving</h3>
+                <span class="skill-category">Engineering Mindset</span>
+              </div>
+            </div>
+            <p class="skill-desc">
+              Systematic debugging, root-cause decomposition, analytical thinking, and turning technical constraints into practical solutions.
+            </p>
+            <div class="skill-badges">
+              <span class="skill-tag">Decomposition</span>
+              <span class="skill-tag">Root Cause Analysis</span>
+              <span class="skill-tag">Optimization</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Resume Preparation Section
+         ========================================================================== -->
+    <section class="resume-section" id="resume">
+      <div class="container">
+        
+        <div class="resume-card">
+          <div class="resume-content-grid">
+            
+            <div class="resume-info">
+              <div class="resume-status-badge">
+                <span class="pulse-dot"></span>
+                <span>Resume Coming Soon</span>
+              </div>
+              <h2 class="resume-title">Curriculum Vitae</h2>
+              <p class="resume-statement">
+                I am actively compiling and polishing my academic achievements, engineering projects, and technical skills into a formal recruiter-ready resume.
+              </p>
+
+              <div class="resume-highlights">
+                <div class="resume-point">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>B.Tech Student in Electrical Engineering</span>
+                </div>
+                <div class="resume-point">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>AI, UAV Hardware &amp; Embedded Systems Projects</span>
+                </div>
+                <div class="resume-point">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Ready for Internship &amp; Engineering Opportunities</span>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="#contact" class="btn btn-outline">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <span>Request CV via Email</span>
+                </a>
+                <a href="https://www.linkedin.com/in/sk-tamim-7697b142a" target="_blank" rel="noopener noreferrer" class="btn btn-github">
+                  <span>Connect on LinkedIn</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Resume Action Block (Clear non-broken status) -->
+            <div class="resume-actions-box">
+              <div class="resume-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <line x1="9" y1="15" x2="15" y2="15"></line>
+                </svg>
+              </div>
+              
+              <div class="resume-coming-btn" title="CV is currently being curated. Check back soon or request directly via Email / LinkedIn.">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>Resume Coming Soon</span>
+              </div>
+
+              <p class="resume-subtext">
+                Document undergoing final formatting. Will be downloadable directly from this portal once uploaded.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Contact Section
+         ========================================================================== -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        
+        <div class="section-head">
+          <div class="section-eyebrow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>Let's Connect</span>
+          </div>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-desc">
+            Feel free to reach out for engineering collaborations, AI projects, technical discussions, or internship opportunities.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          
+          <!-- Contact Info Channels -->
+          <div class="contact-info-col">
+            
+            <!-- Email Card with Copy Trigger -->
+            <div class="contact-channel-card">
+              <div class="channel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="channel-details">
+                <span class="channel-label">Direct Email</span>
+                <a href="mailto:skt430547@gmail.com" class="channel-val" style="display: block; color: #ffffff; text-decoration: none;">skt430547@gmail.com</a>
+              </div>
+              <button class="copy-email-btn" title="Copy email address to clipboard">Copy</button>
+            </div>
+
+            <!-- LinkedIn Card -->
+            <a href="https://www.linkedin.com/in/sk-tamim-7697b142a" target="_blank" rel="noopener noreferrer" class="contact-channel-card">
+              <div class="channel-icon" style="color: #0a66c2; border-color: rgba(10,102,194,0.3); background: rgba(10,102,194,0.1);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </div>
+              <div class="channel-details">
+                <span class="channel-label">Professional Network</span>
+                <span class="channel-val">linkedin.com/in/sk-tamim-7697b142a</span>
+              </div>
+              <div class="channel-arrow">➔</div>
+            </a>
+
+            <!-- GitHub Card -->
+            <a href="https://github.com/skt430547-ops" target="_blank" rel="noopener noreferrer" class="contact-channel-card">
+              <div class="channel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+              </div>
+              <div class="channel-details">
+                <span class="channel-label">Code Repositories</span>
+                <span class="channel-val">github.com/skt430547-ops</span>
+              </div>
+              <div class="channel-arrow">➔</div>
+            </a>
+
+          </div>
+
+          <!-- Functional Contact Form with Honest Client-Side Integration -->
+          <div class="contact-form-card">
+            
+            <div class="form-backend-notice">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <div>
+                <strong>Direct Dispatch Workflow:</strong> This client-side form validates your inputs instantly. Upon clicking submit, you can immediately send the prefilled message via your email application or copy it formatted to clipboard.
+              </div>
+            </div>
+
+            <form id="contact-form" novalidate>
+              
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Full Name</label>
+                <input type="text" id="contact-name" class="form-control" placeholder="e.g. John Doe" required>
+                <div class="form-error-msg" id="error-name">Please enter your name.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Email Address</label>
+                <input type="email" id="contact-email" class="form-control" placeholder="name@domain.com" required>
+                <div class="form-error-msg" id="error-email">Please enter a valid email.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject" class="form-label">Subject</label>
+                <input type="text" id="contact-subject" class="form-control" placeholder="Project collaboration / Internship inquiry" required>
+                <div class="form-error-msg" id="error-subject">Please provide a subject.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Message</label>
+                <textarea id="contact-message" class="form-control" placeholder="Write your message or inquiry here..." required></textarea>
+                <div class="form-error-msg" id="error-message">Please enter at least 10 characters.</div>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-primary" id="btn-submit-contact">
+                  <span>Send Message</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       Project Details Modal Dialog
+       ========================================================================== -->
+  <div class="modal-backdrop" id="project-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-window">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close dialog">✕</button>
+      <div id="project-modal-content">
+        <!-- Injected dynamically via projectModals.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Contact Action Dispatch Modal
+       ========================================================================== -->
+  <div class="modal-backdrop" id="contact-action-modal" role="dialog" aria-modal="true">
+    <div class="modal-window" style="max-width: 580px;">
+      <button class="modal-close-btn" id="contact-modal-close" aria-label="Close dialog">✕</button>
+      
+      <div class="modal-header-section" style="margin-bottom: 1.5rem;">
+        <span class="badge-pill badge-emerald">Ready for Dispatch</span>
+        <h2 class="modal-title" style="font-size: 1.8rem;">Choose How to Send</h2>
+        <p class="modal-subtitle">Thank you, <span id="modal-sender-display">Friend</span>! Your message has been formatted.</p>
+      </div>
+
+      <div class="modal-body-section" style="margin-bottom: 2rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">
+          To ensure guaranteed delivery without a backend server intermediary, choose one of the options below:
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <button class="btn btn-primary" id="btn-send-mailto" style="width: 100%;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>Open in Email App (mailto: skt430547@gmail.com)</span>
+          </button>
+
+          <button class="btn btn-outline" id="btn-copy-formatted" style="width: 100%;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy Message to Clipboard</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Site Footer
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      
+      <div class="footer-top-grid">
+        
+        <div>
+          <h3 class="footer-brand-title">SK TAMIM</h3>
+          <p class="footer-brand-sub">Engineering Beyond Limits.</p>
+          <p class="footer-quote">
+            &ldquo;Building ideas. Exploring technology. Creating the future.&rdquo;
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links-list">
+            <li><a href="#hero" class="footer-link">Home</a></li>
+            <li><a href="#projects" class="footer-link">Projects</a></li>
+            <li><a href="#activities" class="footer-link">Learning &amp; Activities</a></li>
+            <li><a href="#skills" class="footer-link">Technical Skills</a></li>
+            <li><a href="#resume" class="footer-link">Resume Status</a></li>
+            <li><a href="#contact" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Connect</h4>
+          <ul class="footer-links-list">
+            <li>
+              <a href="https://github.com/skt430547-ops" target="_blank" rel="noopener noreferrer" class="footer-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                <span>GitHub Profile</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/sk-tamim-7697b142a" target="_blank" rel="noopener noreferrer" class="footer-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:skt430547@gmail.com" class="footer-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>skt430547@gmail.com</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>
+          &copy; 2026 SK TAMIM. All rights reserved. Built with Three.js, WebGL &amp; Modern CSS.
+        </div>
+        <button class="back-to-top-btn" id="back-to-top-btn">
+          <span>Back to Top</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/circuitBackground.js"></script>
+  <script src="js/heroThreeScene.js"></script>
+  <script src="js/projectModals.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
